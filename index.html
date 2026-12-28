@@ -143,7 +143,7 @@ const record=t=>{const l=log();l[day]=t;save("eagillion-log-v2",l)};
 function stats(){const l=log(),v=Object.values(l);let k=0,d=day in l?day:day-1;while(d in l){k++;d--}
  return `<h3>Your flights</h3><div class="stats">${[["Streak",k],["Flights",v.length],["Average",v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0],["Best",v.length?Math.max(...v):0]].map(x=>`<div><b>${x[1]}</b>${x[0]}</div>`).join("")}</div>`}
 // Feedback goes to the owner's Google Form. While id is empty, the feedback box stays hidden.
-const FORM={id:"",entry:""};
+const FORM={id:"1FAIpQLSfkTm4EaKlS3MNiprdbJsdjEvk0KGfY02V7Iw1OW1Pf3zYNFg",entry:"entry.1712968917"};
 // Google doesn't let a page read the reply, so this only fails when the connection does.
 const sendNote=(kind,text)=>fetch(`https://docs.google.com/forms/d/e/${FORM.id}/formResponse`,{method:"POST",mode:"no-cors",body:new URLSearchParams({[FORM.entry]:(kind==="missed"?"Missed answers:\n":"")+text.slice(0,1500)})});
 function feed(){const el=$("feed");if(!el||!FORM.id)return;
