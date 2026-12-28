@@ -36,11 +36,11 @@ ol{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-top:1px solid #7b2a3c}
 li span{font-size:14px;color:var(--soft);grid-column:1/-1}
 h3{font-size:20px;margin:0}
-label{font-weight:600}label input,label textarea{display:block;width:100%;margin-top:6px}
+label{font-weight:600}label textarea{display:block;width:100%;margin-top:6px}
 textarea{font:inherit;min-height:92px;border-radius:10px;border:2px solid var(--gold);background:#fff8ec;color:#35101a;padding:10px 14px;resize:vertical}
 section div:empty,section p:empty:not(#msg){display:none}
-#board,#feed{display:grid;gap:10px}
-.board li{grid-template-columns:28px minmax(0,1fr) auto;padding:9px 10px}.board b{overflow-wrap:anywhere}.board .me{background:var(--gold);color:#35101a;border-radius:8px}
+#feed{display:grid;gap:10px}
+
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;font-size:14px}
 .stats div{background:var(--mid);border-radius:10px;padding:10px 4px}.stats b{display:block;font:700 30px/1.1 "Grenze Gotisch",Georgia,serif;color:var(--gold)}
 @media(max-width:640px){main{display:block}#scene{position:relative;height:36vh;height:36dvh;min-height:210px}#panel{padding:20px 16px 32px}#bird{width:58px;margin-left:-104px}.mark{font-size:13px;padding:0 8px}}
@@ -142,26 +142,11 @@ const log=()=>load("eagillion-log-v2")||{};
 const record=t=>{const l=log();l[day]=t;save("eagillion-log-v2",l)};
 function stats(){const l=log(),v=Object.values(l);let k=0,d=day in l?day:day-1;while(d in l){k++;d--}
  return `<h3>Your flights</h3><div class="stats">${[["Streak",k],["Flights",v.length],["Average",v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0],["Best",v.length?Math.max(...v):0]].map(x=>`<div><b>${x[1]}</b>${x[0]}</div>`).join("")}</div>`}
-// Shared leaderboard and feedback live in a free Firebase database. This key is a public address, not a password:
-// firestore.rules decides what anyone may do. While project is empty, both features stay hidden.
-const DB={project:"",key:""};
-const api=(path,body,q="")=>fetch(`https://firestore.googleapis.com/v1/projects/${DB.project}/databases/(default)/documents${path}?key=${DB.key}${q}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-const me=(()=>{let i=load("eagillion-id");if(!i){i=[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,"0")).join("");save("eagillion-id",i)}return i})();
-const BAD=/fuck|shit|cunt|bitch|nigg|fag|retard|rape|nazi|hitler|whore|slut|penis|dick|cock|pussy|kike|spic|chink|tranny/;
-const clean=n=>{n=(n||"").replace(/[^A-Za-z0-9 .'_-]/g,"").replace(/ +/g," ").trim().slice(0,20);const t=n.toLowerCase().replace(/[013457]/g,c=>({0:"o",1:"i",3:"e",4:"a",5:"s",7:"t"})[c]).replace(/[^a-z]/g,"");return !n||BAD.test(t)?"Anonymous eagle":n};
-async function sendScore(){const t=log()[day];if(!DB.project||t==null||load("eagillion-sent")===day)return;
- const x=await api(`/days/${day}/scores`,{fields:{name:{stringValue:clean(load("eagillion-name"))},score:{integerValue:String(t)}}},"&documentId="+me);
- if(x.ok||x.status===409)save("eagillion-sent",day)}
-async function board(){const el=$("board");if(!el||!DB.project)return;
- el.innerHTML='<h3>Today\'s leaderboard</h3><p class="small">Loading…</p>';let h;
- try{await sendScore();const x=await api(`/days/${day}:runQuery`,{structuredQuery:{from:[{collectionId:"scores"}],orderBy:[{field:{fieldPath:"score"},direction:"DESCENDING"}],limit:10}});if(!x.ok)throw 0;
-  const rows=(await x.json()).filter(d=>d.document).map(d=>({n:clean(d.document.fields.name?.stringValue),p:Number(d.document.fields.score?.integerValue)||0,me:d.document.name.endsWith("/"+me)}));
-  const li=(x,i)=>`<li${x.me?' class="me"':""}><b>${i}</b><b>${esc(x.n)}${x.me?" (you)":""}</b><b>${x.p} ft</b></li>`,t=log()[day];
-  h=rows.length?`<ol class="board">${rows.map((x,i)=>li(x,i+1)).join("")}${t!=null&&!rows.some(x=>x.me)?li({n:clean(load("eagillion-name")),p:t,me:1},"–"):""}</ol>`:'<p class="small">No flights yet today. Be the first.</p>'}
- catch{h='<p class="small">The leaderboard didn\'t load. Refresh to try again.</p>'}
- if(el.isConnected)el.innerHTML="<h3>Today's leaderboard</h3>"+h}
-const sendNote=(kind,text)=>api("/feedback",{fields:{kind:{stringValue:kind},text:{stringValue:text.slice(0,1000)},day:{integerValue:String(day)}}}).then(x=>{if(!x.ok)throw 0});
-function feed(){const el=$("feed");if(!el||!DB.project)return;
+// Feedback goes to the owner's Google Form. While id is empty, the feedback box stays hidden.
+const FORM={id:"",entry:""};
+// Google doesn't let a page read the reply, so this only fails when the connection does.
+const sendNote=(kind,text)=>fetch(`https://docs.google.com/forms/d/e/${FORM.id}/formResponse`,{method:"POST",mode:"no-cors",body:new URLSearchParams({[FORM.entry]:(kind==="missed"?"Missed answers:\n":"")+text.slice(0,1500)})});
+function feed(){const el=$("feed");if(!el||!FORM.id)return;
  el.innerHTML='<h3>Make it better</h3><label>Suggest a question, or tell us an answer we should take<textarea id="note" maxlength="1000"></textarea></label><div><button class="alt" id="send">Send feedback</button></div><p id="noted" class="small" role="status"></p>';
  $("note").value=load("eagillion-draft")||"";$("note").oninput=e=>save("eagillion-draft",e.target.value);
  $("send").onclick=async()=>{const v=$("note").value.trim();if(!v){$("noted").textContent="Type something first.";return}$("send").disabled=true;
@@ -170,10 +155,9 @@ const rescore=d=>(d.r.forEach(x=>x.p=PTS[x.t]),d);
 function home(){clearInterval(timer);g=null;fly();const d=load("eagillion-day-v3"),mine=d&&d.day===day?rescore(d):null;if(mine&&mine.r.length>6)record(mine.r.reduce((a,x)=>a+x.p,0));
  panel.innerHTML=`<p class="small">${now.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</p><h1>Eagillion</h1><h2>Seven Boston College prompts. 25 seconds each. Think rare.</h2>
  <p>Any right answer lifts your eagle. An obvious one is worth 10 feet. Each prompt also hides one secret answer, the Eagillion, worth 100. You get one flight a day. Wrong guesses are free until time runs out.</p>
- ${DB.project?`<label>Name on the leaderboard<input id="name" maxlength="20" placeholder="Anonymous eagle" autocomplete="off" value="${esc(load("eagillion-name")||"")}"></label>`:""}
  <div class="row"><button id="go">${mine?(mine.r.length>6?"See today's result":"Continue today's flight"):"Start today's flight"}</button>${mine&&location.hash==="#replay"?'<button class="alt" id="again">Reset and play again (testing)</button>':""}</div>
- <div id="board"></div>${stats()}<div id="feed"></div><p class="small">Early test version: rarity is estimated, not yet based on other players. Unofficial and not affiliated with Boston College.</p>`;
- board();feed();if($("name"))$("name").oninput=e=>save("eagillion-name",e.target.value.trim());
+ ${stats()}<div id="feed"></div><p class="small">Early test version: rarity is estimated, not yet based on other players. Unofficial and not affiliated with Boston College.</p>`;
+ feed();
  $("go").onclick=()=>{g=mine||{daily:1,day,ids:setFor(day),r:[]};fly();g.r.length>6?end():ask()};
  if($("again"))$("again").onclick=()=>{g={daily:1,day,ids:setFor(day),r:[]};fly();ask()}}
 function ask(){scrollTo(0,0);const q=DATA[g.ids[g.r.length]];if(!g.end){g.end=Date.now()+25e3;g.miss=[]}keep();
@@ -193,9 +177,9 @@ function end(){scrollTo(0,0);fly();const t=total(),miss=g.r.flatMap(x=>x.miss.ma
  const bars=g.r.map(x=>"▁▂▃▅▆▇█"[x.t]).join(""),share=`Eagillion: ${t} ft of 700\n${bars}`;
  panel.innerHTML=`<div class="pts">${t} ft</div><h2>${t<70?"Still on the ground.":t>=700?"A perfect Eagillion.":"You reached "+MARKS.filter(m=>m[0]<=t).pop()[1].replace("The Res","the Res").replace("Million","the Million").replace("Gasson","the Gasson")+"."}</h2>
  <ol>${g.r.map(x=>`<li><b>${esc(x.a||"No answer")}</b><b>${x.p} ft</b><span>${esc(x.q)}${x.t?" · "+NAMES[x.t]:""}</span></li>`).join("")}</ol>
- <div class="row"><button id="share">Copy my score</button>${miss.length?`<button class="alt" id="missed">${DB.project?"Send my missed answers":"Copy my missed answers"}</button>`:""}<button class="alt" id="back">Back to start</button></div><p id="msg" class="small"></p><div id="board"></div>${stats()}`;board();
+ <div class="row"><button id="share">Copy my score</button>${miss.length?`<button class="alt" id="missed">${FORM.id?"Send my missed answers":"Copy my missed answers"}</button>`:""}<button class="alt" id="back">Back to start</button></div><p id="msg" class="small"></p>${stats()}`;
  const copy=s=>navigator.clipboard.writeText(s).then(()=>$("msg").textContent="Copied.",()=>$("msg").textContent=s);
- $("share").onclick=()=>copy(share);if(miss.length)$("missed").onclick=()=>{if(!DB.project)return copy(miss.join("\n"));const e=$("missed");e.disabled=true;sendNote("missed",miss.join("\n")).then(()=>{e.textContent="Missed answers sent"},()=>{e.disabled=false;$("msg").textContent="That didn't send. Try again."})};$("back").onclick=home}
+ $("share").onclick=()=>copy(share);if(miss.length)$("missed").onclick=()=>{if(!FORM.id)return copy(miss.join("\n"));const e=$("missed");e.disabled=true;sendNote("missed",miss.join("\n")).then(()=>{e.textContent="Missed answers sent"},()=>{e.disabled=false;$("msg").textContent="That didn't send. Try again."})};$("back").onclick=home}
 const art=document.querySelector("#scene>svg"),fit=()=>art.setAttribute("preserveAspectRatio","xMidYMax "+($("scene").clientWidth*1.5>$("scene").clientHeight?"meet":"slice"));addEventListener("resize",fit);fit();
 const start=d=>{if(d?.g?.daily){g=rescore(d.g);fly();g.r.length>6?end():ask()}else home()};
 window.claude?.hot?.snapshot(()=>({g}));
