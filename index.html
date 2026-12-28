@@ -125,9 +125,9 @@ function feed(){const el=$("feed");if(!el||!FORM.id)return;
   try{await sendNote("idea",v);$("note").value="";save("eagillion-draft","");$("noted").textContent="Sent. Thank you!"}catch{$("noted").textContent="That didn't send. Your note is still here, so try again."}$("send").disabled=false}}
 // Leaderboard. The publishable key is meant to be public: the database's own rules do the protecting (supabase/setup.sql).
 // Never put a secret or service_role key here. While url is empty, the leaderboard stays hidden.
-const SB={url:"",key:""};
+const SB={url:"https://bjyzfvofitxzvesitdse.supabase.co",key:"sb_publishable_8M7lvyMz9zJQfyWX_cd_fQ_xBlbQGYN"};
 let lib,signing;
-const client=()=>lib??=new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js";e.integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ";e.crossOrigin="anonymous";
+const client=()=>lib??=new Promise((ok,no)=>{const e=document.createElement("script");e.src="supabase/supabase-js-2.119.2.js";
  e.onload=()=>ok(supabase.createClient(SB.url,SB.key,{auth:{storageKey:"eagillion-auth"}}));e.onerror=()=>{lib=null;e.remove();no(Error("offline"))};document.head.append(e)});
 // Players get an anonymous account, with no email, the first time they start a flight or pick a username.
 const signIn=c=>signing??=(async()=>{const{data}=await c.auth.getSession();if(!data.session){const{error}=await c.auth.signInAnonymously();if(error)throw error}})().finally(()=>signing=null);
