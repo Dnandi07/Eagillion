@@ -118,7 +118,6 @@ end $$;
 create or replace function game.sync() returns text language plpgsql set search_path = extensions, pg_temp as $$
 declare r record;
 begin
-  perform extensions.http_set_curlopt('CURLOPT_TIMEOUT_MSEC', '8000');
   select status, content into r from extensions.http_get('https://dnandi07.github.io/Eagillion/questions.json?t=' || floor(extract(epoch from now()) / 60));
   if r.status <> 200 then return 'site answered ' || r.status; end if;
   return game.load(r.content::jsonb);
