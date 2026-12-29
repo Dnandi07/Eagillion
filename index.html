@@ -122,7 +122,19 @@ function feed(){const el=$("feed");if(!el||!FORM.id)return;
  el.innerHTML='<h3>Make it better</h3><label>Suggest a question, or tell us an answer we should take<textarea id="note" maxlength="1000"></textarea></label><div><button class="alt" id="send">Send feedback</button></div><p id="noted" class="small" role="status"></p>';
  $("note").value=load("eagillion-draft")||"";$("note").oninput=e=>save("eagillion-draft",e.target.value);
  $("send").onclick=async()=>{const v=$("note").value.trim();if(!v){$("noted").textContent="Type something first.";return}$("send").disabled=true;
-  try{await sendNote("idea",v);$("note").value="";save("eagillion-draft","");$("noted").textContent="Sent. Thank you!"}catch{$("noted").textContent="That didn't send. Your note is still here, so try again."}$("send").disabled=false}}
+  try{await sendNote("idea",v);$("note").value="";save("eagillion-draft","");$("noted").textContent="Sent. Thank you!";track("feedback_submitted",{kind:"suggestion"})}catch{$("noted").textContent="That didn't send. Your note is still here, so try again."}$("send").disabled=false}}
+// Google Analytics. The Measurement ID is public. While it is empty, nothing loads and nothing is sent.
+// Only counts and points go out: never usernames, typed answers or feedback text. Opening the site once with #notrack stops counting that browser.
+const GA="";
+if(location.hash==="#notrack")save("eagillion-notrack",1);
+const counting=/^G-[A-Z0-9]+$/.test(GA)&&!load("eagillion-notrack");
+if(counting){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date);gtag("config",GA,{allow_google_signals:false,allow_ad_personalization_signals:false});
+ const e=document.createElement("script");e.async=true;e.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.append(e)}
+const track=(name,data={})=>{if(counting)try{gtag("event",name,data)}catch{}};
+// Starts and finishes count once per day in each browser, however often the page is refreshed. Test replays don't count.
+const trackOnce=(name,data)=>{if(!g?.live)return;const k="eagillion-"+name;if(load(k)===g.day)return;save(k,g.day);track(name,data)};
+let seen=false;
+const watchBoard=el=>{if(seen||!counting||!window.IntersectionObserver)return;const io=new IntersectionObserver(x=>{if(x.some(e=>e.isIntersecting)){io.disconnect();if(!seen){seen=true;track("leaderboard_viewed",{period:tab})}}},{threshold:.4});io.observe(el)};
 // Leaderboard. The publishable key is meant to be public: the database's own rules do the protecting (supabase/setup.sql).
 // Never put a secret or service_role key here. While url is empty, the leaderboard stays hidden.
 const SB={url:"https://bjyzfvofitxzvesitdse.supabase.co",key:"sb_publishable_8M7lvyMz9zJQfyWX_cd_fQ_xBlbQGYN"};
@@ -142,8 +154,8 @@ const flush=()=>flushing??=(async()=>{let tries=0;for(;;){const op=(load(Q)||[])
 const TABS=[["daily","Today"],["weekly","This week"],["all","All time"]];let tab="daily",turn=0;
 function boards(){const el=$("board");if(!el||!SB.url)return;
  el.innerHTML=`<h3>Leaderboard</h3><div class="tabs">${TABS.map(t=>`<button class="alt" data-t="${t[0]}" aria-pressed="${t[0]===tab}">${t[1]}</button>`).join("")}</div><div id="rows"></div><div id="who"></div>`;
- el.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;el.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));rows()});
- who();rows();flush().then(()=>{official();rows()})}
+ el.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;seen=true;track("leaderboard_viewed",{period:tab});el.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));rows()});
+ watchBoard($("rows"));who();rows();flush().then(()=>{official();rows()})}
 async function rows(){const mine=++turn,el=$("rows");if(!el)return;if(!el.innerHTML)el.innerHTML='<p class="small">Loading…</p>';let h;
  try{const x=await rpc("leaderboard",{p_period:tab},false);if(mine!==turn)return;
   if((x.username||"")!==(load("eagillion-user")||"")){save("eagillion-user",x.username||"");if(!$("uname")?.value)who()}
@@ -165,20 +177,20 @@ function home(){clearInterval(timer);g=null;fly();const d=load("eagillion-day-v3
  panel.innerHTML=`<p class="small">${now.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"long",month:"long",day:"numeric"})}</p><h1>Eagillion</h1><h2>Seven Boston College prompts. 25 seconds each. Think rare.</h2>
  <p>Any right answer lifts your eagle. An obvious one is worth 10 feet. Each prompt also hides one secret answer, the Eagillion, worth 100. You get one flight a day. Wrong guesses are free until time runs out.</p>
  <div class="row"><button id="go">${mine?(mine.r.length>6?"See today's result":"Continue today's flight"):"Start today's flight"}</button>${mine&&location.hash==="#replay"?'<button class="alt" id="again">Reset and play again (testing)</button>':""}</div>
- <div id="board"></div>${stats()}<div id="feed"></div><p class="small">Early test version: rarity is estimated, not yet based on other players. Unofficial and not affiliated with Boston College.</p>`;
+ <div id="board"></div>${stats()}<div id="feed"></div><p class="small">Early test version: rarity is estimated, not yet based on other players. Unofficial and not affiliated with Boston College.${GA?" Visits and plays are counted with Google Analytics.":""}</p>`;
  feed();boards();
- $("go").onclick=()=>{if(day!==today())return location.reload();g=mine||{daily:1,day,ids:setFor(day),r:[],live:SB.url?1:0};if(!mine)push("start_flight");fly();g.r.length>6?end():ask()};
+ $("go").onclick=()=>{if(day!==today())return location.reload();g=mine||{daily:1,day,ids:setFor(day),r:[],live:SB.url?1:0};if(!mine){push("start_flight");trackOnce("game_started")}fly();g.r.length>6?end():ask()};
  if($("again"))$("again").onclick=()=>{g={daily:1,day,ids:setFor(day),r:[]};fly();ask()}}
 function ask(){scrollTo(0,0);const q=DATA[g.ids[g.r.length]];if(!g.end){g.end=Date.now()+25e3;g.miss=[];push("begin_prompt",{p_prompt:g.r.length})}keep();
  panel.innerHTML=`<div class="top"><span>Prompt ${g.r.length+1} of 7</span><span id="sec"></span></div><div id="time"><i></i></div><h2>${esc(q.q)}</h2>
  <form id="f"><input id="ans" aria-label="Your answer" placeholder="Type an answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button>Fly</button></form><p id="msg"></p><div><button class="alt" id="skip">Skip</button></div>`;
  $("ans").focus();
  $("f").onsubmit=e=>{e.preventDefault();const v=$("ans").value.trim();if(!v)return;const m=find(q,v);if(m)return done(q,m,v);const fix=suggest(q,v);if(fix){$("ans").value=fix;$("msg").textContent=`Did you mean “${fix}”? Press Fly to send it, or type something else.`;$("ans").focus();return}
-  if(!g.miss.includes(v))g.miss.push(v);keep();$("msg").textContent=`“${v}” isn't on the list. Try another.`;$("ans").select()};
+  if(!g.miss.includes(v))g.miss.push(v);if(g.live)track("answer_submitted",{prompt_number:g.r.length+1,result:"not_on_list",points:0});keep();$("msg").textContent=`“${v}” isn't on the list. Try another.`;$("ans").select()};
  $("skip").onclick=()=>done(q);
  clearInterval(timer);const tick=()=>{const l=Math.max(0,g.end-Date.now());$("sec").textContent=Math.ceil(l/1e3)+"s";$("time").firstChild.style.width=l/250+"%";$("time").className=l<6e3?"low":"";if(!l){const v=$("ans").value;done(q,find(q,v),v)}};timer=setInterval(tick,100);tick()}
-function done(q,m,v){clearInterval(timer);push("submit_answer",{p_prompt:g.r.length,p_text:m?v:""});const p=m?PTS[m.t]:0;g.r.push({q:q.q,a:m?m.n:"",t:m?m.t:0,p,miss:g.miss||[]});g.end=0;
- if(g.daily&&g.r.length>6)record(total());keep();fly();
+function done(q,m,v){clearInterval(timer);push("submit_answer",{p_prompt:g.r.length,p_text:m?v:""});if(m&&g.live)track("answer_submitted",{prompt_number:g.r.length+1,result:"accepted",points:PTS[m.t]});const p=m?PTS[m.t]:0;g.r.push({q:q.q,a:m?m.n:"",t:m?m.t:0,p,miss:g.miss||[]});g.end=0;
+ if(g.daily&&g.r.length>6){record(total());trackOnce("game_completed",{score:total()})}keep();fly();
  const won=m&&m.t===6,last=g.r.length>6;
  panel.innerHTML=`<div class="pts">+${p} ft</div><h2>${m?esc(m.n):"No answer this time"}</h2><p>${won?"You found the Eagillion. Don't tell anyone.":(m?NAMES[m.t]+". ":"")+"The Eagillion is still out there."}</p><div><button id="next">${last?"See your flight":"Next prompt"}</button></div>`;
  $("next").onclick=last?end:ask;$("next").focus()}
@@ -188,7 +200,7 @@ function end(){scrollTo(0,0);fly();const t=total(),miss=g.r.flatMap(x=>x.miss.ma
  <ol>${g.r.map(x=>`<li><b>${esc(x.a||"No answer")}</b><b>${x.p} ft</b><span>${esc(x.q)}${x.t?" · "+NAMES[x.t]:""}</span></li>`).join("")}</ol>
  <div class="row"><button id="share">Copy my score</button>${miss.length?`<button class="alt" id="missed">${FORM.id?"Send my missed answers":"Copy my missed answers"}</button>`:""}<button class="alt" id="back">Back to start</button></div><p id="msg" class="small"></p><p id="official" class="small"></p><div id="board"></div>${stats()}`;boards();
  const copy=s=>navigator.clipboard.writeText(s).then(()=>$("msg").textContent="Copied.",()=>$("msg").textContent=s);
- $("share").onclick=()=>copy(share);if(miss.length)$("missed").onclick=()=>{if(!FORM.id)return copy(miss.join("\n"));const e=$("missed");e.disabled=true;sendNote("missed",miss.join("\n")).then(()=>{e.textContent="Missed answers sent"},()=>{e.disabled=false;$("msg").textContent="That didn't send. Try again."})};$("back").onclick=home}
+ $("share").onclick=()=>copy(share).then(()=>track("result_shared"));if(miss.length)$("missed").onclick=()=>{if(!FORM.id)return copy(miss.join("\n"));const e=$("missed");e.disabled=true;sendNote("missed",miss.join("\n")).then(()=>{e.textContent="Missed answers sent";track("feedback_submitted",{kind:"missed_answers"})},()=>{e.disabled=false;$("msg").textContent="That didn't send. Try again."})};$("back").onclick=home}
 const art=document.querySelector("#scene>svg"),fit=()=>art.setAttribute("preserveAspectRatio","xMidYMax "+($("scene").clientWidth*1.5>$("scene").clientHeight?"meet":"slice"));addEventListener("resize",fit);fit();
 const start=d=>{if(d?.g?.daily){g=rescore(d.g);fly();g.r.length>6?end():ask()}else home()};
 window.claude?.hot?.snapshot(()=>({g}));
