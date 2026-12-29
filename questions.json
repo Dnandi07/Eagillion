@@ -101,7 +101,8 @@
     "Smoothie|fruit smoothie|smoothy|strawberry smoothie|acai bowl|acai:4",
     "Core Power|corepower|protein shake|fairlife|protein drink|muscle milk:4",
     "Chocolate Milk|chocholate milk|choccy milk|milk|strawberry milk:4",
-    "Cereal|bowl of cereal|lucky charms|cinnamon toast crunch|cheerios:4"
+    "Cereal|bowl of cereal|lucky charms|cinnamon toast crunch|cheerios:4",
+    "Sundae|ice cream sundae|hot fudge sundae|brownie sundae:4"
    ]
   },
   {
@@ -823,7 +824,7 @@
    "answers": [
     "Marathon Monday|marathon|boston marathon|mile 21:1",
     "Beanpot|the beanpot:2",
-    "Showdown|alc showdown:2",
+    "Showdown|alc showdown|dance competition|dance showdown|the dance competition|dance showcase:2",
     "Red Bandanna Game|red bandana|red bandanna:2",
     "Modstock:3",
     "Plexapalooza|plexapalooza concert:4",
@@ -850,7 +851,8 @@
     "Red Bandanna Run|red bandana run:4",
     "Sunday Mass|mass|going to mass|sunday night mass|church|10pm mass|going to church:3",
     "Stokes Set|stokes sets|the stokes set|stokes set concert|stokes lawn concert:4",
-    "Last Day of Classes|last day of class|ldoc|last day|last day of school|last day of classes party:3"
+    "Last Day of Classes|last day of class|ldoc|last day|last day of school|last day of classes party:3",
+    "Rookie Showcase|showcase|the showcase|rookie show:4"
    ]
   },
   {
@@ -903,7 +905,8 @@
     "Cushing:4",
     "St. Mary's|saint marys:4",
     "Stuart|stuart house|law school:6",
-    "Service Building|the service building:5"
+    "Service Building|the service building:5",
+    "Lower|lower dining|lower dining hall|corcoran commons|corcoran:5"
    ]
   },
   {
@@ -1237,7 +1240,10 @@
     "Women in STEM:5",
     "Women's Health And Medicine|Health And Medicine:5",
     "charity water:5",
-    "Chestnut Hill Run Club|chrc|chestnut hill running club|ch run club|run club:4"
+    "Chestnut Hill Run Club|chrc|chestnut hill running club|ch run club|run club:4",
+    "Ascend|bc ascend:4",
+    "Freshman League|the freshman league|tfl:4",
+    "Student Admission Program|student admissions program|sap|admission program|admissions program|tour guides|tour guide:3"
    ]
   },
   {
