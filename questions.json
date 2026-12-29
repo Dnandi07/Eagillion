@@ -1769,7 +1769,7 @@
     "Banners|championship banners|national championship banner|banner|retired numbers|trophy|beanpot banner|beanpot trophy:3",
     "Penalty Box|penalty|power play|sin bin|penalties|penalty shot|referee|ref|refs|linesman:2",
     "Drunk Students|beer|drunk people|drinking|alcohol|drunk fans:2",
-    "Popcorn|food|concessions|chicken tenders|fried dough|dippin dots|ice cream:3",
+    "Popcorn|food|concessions|chicken tenders|fried dough:3",
     "Packed Stands|sold out crowd|full stadium|crowd|long line|line outside|people waiting in line|sold out game:3",
     "Jerry York|coach|greg brown|coaches|jerry york statue:4",
     "NHL Scouts|scouts|scout|future nhl players|nhl players|draft picks|nhl prospects:3",
@@ -1793,7 +1793,8 @@
     "Hot Dog|hot dogs:3",
     "Pretzel|soft pretzel|pretzels:3",
     "Nachos:3",
-    "Beanies|beanie|winter gear|winter clothes|scarf|scarves|winter hat|winter hats|gloves|mittens|hats:3"
+    "Beanies|beanie|winter gear|winter clothes|scarf|scarves|winter hat|winter hats|gloves|mittens|hats:3",
+    "Ice Cream|dippin dots:4"
    ]
   },
   {
@@ -2027,7 +2028,7 @@
     "Glastonbury|avon|west hartford|simsbury|hartford:3",
     "Stamford|norwalk:3",
     "Villanova|radnor|bryn mawr|wayne:4",
-    "Los Angeles|la|san diego|orange county|newport beach|manhattan beach|san francisco|bay area|the bay:3",
+    "Los Angeles|la|manhattan beach:3",
     "Puerto Rico:4",
     "China|shanghai|beijing:4",
     "South Korea|korea|seoul:4",
@@ -2049,7 +2050,10 @@
     "Georgetown Prep|gonzaga:4",
     "Choate|deerfield|loomis|hotchkiss|taft|kent:4",
     "Nobles|noble and greenough|milton academy|belmont hill|roxbury latin|thayer|thayer academy:4",
-    "Massachusetts Public School|mass public school|random mass public school|random massachusetts public school|public school|random public school|mass public schools|newton south|newton north|wellesley high|lexington high|hingham high|local public school:3"
+    "Massachusetts Public School|mass public school|random mass public school|random massachusetts public school|public school|random public school|mass public schools|newton south|newton north|wellesley high|lexington high|hingham high|local public school:3",
+    "Bay Area|the bay area|the bay|san francisco|sf|palo alto|marin:3",
+    "San Diego:4",
+    "Orange County|newport beach|laguna beach:3"
    ]
   }
  ]
