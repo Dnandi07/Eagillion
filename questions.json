@@ -805,7 +805,9 @@
     "GPA|gpas|average gpa|high school gpa|grades:3",
     "Preppiness|preppy|prep|preps|prepiness|is it preppy|preppy kids|preppy students|rich kids|vineyard vines:3",
     "Work Hard Play Hard|work hard and play hard|we work hard and play hard|work hard|play hard|work hard play harder:3",
-    "Is It Hard?|is it hard|is it hard to get in|is bc hard|are classes hard|are the classes hard|how hard is it|is it hard to get into bc:3"
+    "Is It Hard?|is it hard|is it hard to get in|is bc hard|are classes hard|are the classes hard|how hard is it|is it hard to get into bc:3",
+    "Sucks to BU|sucks to be you|suck to bu|bu sucks|screw bu|beat bu:3",
+    "Better Than BU|were better than bu|we are better than bu|bc is better than bu|not bu:3"
    ]
   },
   {
@@ -818,7 +820,7 @@
     "Red Bandanna Game|red bandana|red bandanna:2",
     "Modstock:3",
     "Plexapalooza|plexapalooza concert:4",
-    "Christmas Tree Lighting|tree lighting:3",
+    "Christmas Tree Lighting|tree lighting|christmas lighting|christmas lights|the tree lighting|christmas tree|xmas tree lighting:3",
     "Arts Festival|arts fest|artsfest:4",
     "Pops on the Heights|pops:4",
     "Parents' Weekend|family weekend:3",
@@ -893,7 +895,8 @@
     "Robsham|robsham theater:3",
     "Cushing:4",
     "St. Mary's|saint marys:4",
-    "Stuart|stuart house|law school:6"
+    "Stuart|stuart house|law school:6",
+    "Service Building|the service building:5"
    ]
   },
   {
@@ -1140,7 +1143,7 @@
     "Organization of Latin American Affairs:5",
     "Orthodox Christian Fellowship:5",
     "Outdoor Club of Boston College|Outdoor Club|Outdoor:5",
-    "Paddle Club|Paddle:5",
+    "Paddle Club|Paddle|bc paddle|bc padle|padle|padel|bc padel|padel club|padle club:5",
     "Pakistani Student Association|Pakistani:5",
     "Parliamentary Debating Union of Boston College|Parliamentary Debating Union:5",
     "Partners in Health Engage:5",
@@ -1226,7 +1229,8 @@
     "Women in Economics:5",
     "Women in STEM:5",
     "Women's Health And Medicine|Health And Medicine:5",
-    "charity water:5"
+    "charity water:5",
+    "Chestnut Hill Run Club|chrc|chestnut hill running club|ch run club|run club:4"
    ]
   },
   {
