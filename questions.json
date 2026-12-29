@@ -98,7 +98,10 @@
     "Fruit|apple|banana:5",
     "Candy:5",
     "Muffin:5",
-    "Smoothie|fruit smoothie|smoothy|strawberry smoothie|acai bowl|acai:4"
+    "Smoothie|fruit smoothie|smoothy|strawberry smoothie|acai bowl|acai:4",
+    "Core Power|corepower|protein shake|fairlife|protein drink|muscle milk:4",
+    "Chocolate Milk|chocholate milk|choccy milk|milk|strawberry milk:4",
+    "Cereal|bowl of cereal|lucky charms|cinnamon toast crunch|cheerios:4"
    ]
   },
   {
@@ -801,7 +804,8 @@
     "Test Scores|sat scores|sat|act|act scores|test optional|average sat|average test scores:3",
     "GPA|gpas|average gpa|high school gpa|grades:3",
     "Preppiness|preppy|prep|preps|prepiness|is it preppy|preppy kids|preppy students|rich kids|vineyard vines:3",
-    "Work Hard Play Hard|work hard and play hard|we work hard and play hard|work hard|play hard|work hard play harder:3"
+    "Work Hard Play Hard|work hard and play hard|we work hard and play hard|work hard|play hard|work hard play harder:3",
+    "Is It Hard?|is it hard|is it hard to get in|is bc hard|are classes hard|are the classes hard|how hard is it|is it hard to get into bc:3"
    ]
   },
   {
@@ -1929,7 +1933,8 @@
     "Mac Salad|mac salads|macaroni salad|salad from mac|salad at mac:3",
     "Rat Salad|rat salads|salad from the rat|salad at the rat|the rat salad:3",
     "Omelette Station|omelet station|omeleete station|omelete station|omelete|made to order omelette|omelette bar:2",
-    "Potatoes|potatos|potato|mashed potatoes|roasted potatoes|mashed potatos|baked potato:2"
+    "Potatoes|potatos|potato|mashed potatoes|roasted potatoes|mashed potatos|baked potato:2",
+    "Core Power|corepower|protein shake|fairlife:3"
    ]
   },
   {
