@@ -204,7 +204,7 @@
     "Hair|hair tie|scrunchie:4",
     "Lighter:5",
     "Beads|necklace:5",
-    "Superfan Shirt|superfan|superfans shirt:5",
+    "Superfan Shirt|superfan|superfans shirt|super fan|super fan shirt|super fan shirts|super fans:5",
     "Textbook|homework|notebook:5",
     "Straw:5",
     "Dust:4",
@@ -296,7 +296,7 @@
     "Beer|drinking|alcohol|drunk people|drunk students|drinks:1",
     "The Mods|mod|parties|party|darty:2",
     "Signs|sign|poster|funny signs:2",
-    "Superfan Shirts|superfan:2",
+    "Superfan Shirts|superfan|super fan|super fan shirt|super fan shirts|super fans:2",
     "Cowbells|cowbell:3",
     "Police|cops|bcpd|state troopers|police officers:2",
     "Wheelchair Racers|wheelchair|push rim|wheelchair racer:3",
@@ -344,7 +344,7 @@
    "open": true,
    "secret": "Perspectives Books",
    "answers": [
-    "Superfan Shirt|superfan|superfans shirt|gold shirt|yellow shirt:1",
+    "Superfan Shirt|superfan|superfans shirt|gold shirt|yellow shirt|super fan shirt|super fan|super fan tee:1",
     "Eagle ID|id|student id|bc id:1",
     "BC Sweatshirt|sweatshirt|crewneck|hoodie|bc hoodie|quarter zip:1",
     "Laptop|macbook|computer:2",
@@ -417,7 +417,8 @@
     "Speaker|jbl speaker|tv:4",
     "Watch|apple watch|jewelry|ring|necklace:4",
     "Costume|halloween costume|wig:5",
-    "Peter Millar|peter millar quarter zip|peter miller|peter millar polo:3"
+    "Peter Millar|peter millar quarter zip|peter miller|peter millar polo:3",
+    "Johnnie-O|johnny o|johnnyo|johnnieo|johnny os|johnnie o quarter zip:3"
    ]
   },
   {
@@ -760,7 +761,7 @@
     "Any Questions|questions|does anyone have any questions:2",
     "Watch Your Step|follow me|this way:3",
     "Walking Backwards|i walk backwards|ill be walking backwards|walk backwards:2",
-    "Superfans|superfan|superfan shirt:3",
+    "Superfans|superfan|superfan shirt|super fan|super fan shirt|super fan shirts|super fans:3",
     "No Greek Life|no frats|greek life|fraternities:3",
     "Hockey|beanpot|conte forum|conte|hockey championships:3",
     "Close to Boston|six miles from boston|the t|20 minutes to boston|downtown boston|green line|six miles:2",
@@ -1249,14 +1250,14 @@
     "Command Strips|command hooks:3",
     "Keurig|coffee maker|nespresso|kettle:3",
     "Brita|water filter|brita filter|water bottle|case of water:3",
-    "Alcohol|beer|hidden alcohol|vodka|white claws|shot glasses|liquor:2",
+    "Alcohol|beer|hidden alcohol|vodka|white claws|liquor:2",
     "Trash|trash can|garbage|recycling bin|trash bag:3",
     "Backpack|textbooks|books|notebook|laptop:2",
     "Mirror|makeup|hair dryer|curling iron|vanity:3",
     "Lamp|desk lamp:3",
     "Printer:4",
     "Futon|couch|bean bag|beanbag:3",
-    "Air Freshener|febreze|candle|diffuser|plug in|contraband candle:4",
+    "Air Freshener|febreze|diffuser|plug in:4",
     "Extension Cord|power strip|charger|surge protector:3",
     "Humidifier|dehumidifier|air purifier:4",
     "Mold|mildew|dust|dust bunnies:4",
@@ -1265,7 +1266,7 @@
     "Safety Pamphlet|fire safety sign|smoke detector|fire alarm|sprinkler:5",
     "Whiteboard|calendar|door decorations|name tag|door tag:4",
     "Fish|plant|succulent|fake plant|pet fish|plants:4",
-    "Superfan Shirt|superfan:3",
+    "Superfan Shirt|superfan|super fan shirt|super fan:3",
     "Skis|golf clubs|hockey stick|guitar|lacrosse stick|skateboard:4",
     "Radiator|heater|window|blinds|ac unit|air conditioner:4",
     "Vacuum|swiffer|cleaning supplies|clorox wipes|broom:4",
@@ -1275,7 +1276,16 @@
     "Crucifix|cross|cross on the wall|jesus|bible|rosary:6",
     "Medicine|advil|dayquil|cold medicine|tissues|first aid kit:4",
     "Safe|lockbox:5",
-    "Regret|homesickness|tears|sadness:5"
+    "Regret|homesickness|tears|sadness:5",
+    "Woozoo|woozoo fan|wuzu|woozo:3",
+    "Shotski|shot ski|shotskis:4",
+    "Plato's Republic|platos republic|platos republics|the republic|plato|perspectives books:4",
+    "Shot Glasses|shot glass:3",
+    "Candles|candle|contraband candle|illegal candle:3",
+    "Air Fryer|airfryer|illegal air fryer|toaster|hot plate|rice cooker:4",
+    "Towel|towels|bathrobe|robe:3",
+    "Alarm Clock|clock:4",
+    "Shoes|sneakers|shoe rack|boots:3"
    ]
   },
   {
@@ -1629,7 +1639,7 @@
     "Money|cash|coins|change|quarters:4",
     "Sticky Notes|flashcards|index cards|post its:3",
     "Condom|condoms:5",
-    "Superfan Shirt|superfan:4",
+    "Superfan Shirt|superfan|super fan|super fan shirt|super fan shirts|super fans:4",
     "Dreams|hope|anxiety|stress|regret:5",
     "Padfolio|pad folio|leather portfolio|portfolio|leather padfolio:4",
     "Red Bandana|bandana|red bandanna|welles red bandana|welles bandana|welles crowther bandana:4"
@@ -1747,7 +1757,7 @@
    "answers": [
     "Hockey Players|players|hockey|the team|goalie|ryan leonard|hockey team|james hagens:1",
     "Zamboni|zamboni driver|ice resurfacer:1",
-    "Superfan Shirts|superfan|superfans|gold shirts|student section|fans:1",
+    "Superfan Shirts|superfan|superfans|gold shirts|student section|fans|super fan shirt|super fan shirts|super fans|super fan:1",
     "Baldwin|baldwin the eagle|mascot|the eagle|eagle:1",
     "Fight|a fight|fights|fighting|brawl|hit|big hit|check:1",
     "Goal|goals|a goal|hat trick|score|hats on the ice|empty net goal:1",
@@ -1759,7 +1769,7 @@
     "Banners|championship banners|national championship banner|banner|retired numbers|trophy|beanpot banner|beanpot trophy:3",
     "Penalty Box|penalty|power play|sin bin|penalties|penalty shot|referee|ref|refs|linesman:2",
     "Drunk Students|beer|drunk people|drinking|alcohol|drunk fans:2",
-    "Popcorn|hot dog|pretzel|food|nachos|concessions|chicken tenders|fried dough|dippin dots|ice cream:3",
+    "Popcorn|food|concessions|chicken tenders|fried dough|dippin dots|ice cream:3",
     "Packed Stands|sold out crowd|full stadium|crowd|long line|line outside|people waiting in line|sold out game:3",
     "Jerry York|coach|greg brown|coaches|jerry york statue:4",
     "NHL Scouts|scouts|scout|future nhl players|nhl players|draft picks|nhl prospects:3",
@@ -1769,7 +1779,7 @@
     "T-Shirt Toss|t shirt cannon|t shirts|kiss cam|jumbotron|scoreboard:3",
     "Signs|sign|fatheads|big heads|cardboard cutouts|posters|flag|bc flag:3",
     "Sieve Chant|sieve|sieve sieve sieve|chants|chant|its all your fault|its all your fault chant|screaming students:6",
-    "Face Paint|costume|costumes|theme night|white out|beanie|scarf|theme:3",
+    "Face Paint|costume|costumes|theme night|white out|theme:3",
     "Overtime|shootout|tie game|overtime win:4",
     "Red Light|goal horn|goal light|fog|smoke|horn|siren:4",
     "Cheerleaders|cheerleader|figure skaters|ice girls|dance team:4",
@@ -1779,11 +1789,16 @@
     "Water Bottles|water bottle|gatorade|tape|bench|the bench:4",
     "Hockey Moms|hockey mom|hockey dads:4",
     "Cowbell|foam finger|rally towel|towel|octopus|a fish on the ice:5",
-    "Cold People|jackets|cold|blankets|hoodie|winter coats:3"
+    "Cold People|jackets|cold|blankets|hoodie|winter coats|winter jackets|parkas:3",
+    "Hot Dog|hot dogs:3",
+    "Pretzel|soft pretzel|pretzels:3",
+    "Nachos:3",
+    "Beanies|beanie|winter gear|winter clothes|scarf|scarves|winter hat|winter hats|gloves|mittens|hats:3"
    ]
   },
   {
    "q": "Name a varsity sport BC plays",
+   "open": true,
    "secret": "Skiing",
    "answers": [
     "Football:1",
@@ -1891,7 +1906,7 @@
     "Stir Fry|noodles|lo mein|fried rice|rice|pad thai|ramen|pho|general tso|general tsos chicken|orange chicken|dumplings|white rice:2",
     "Cookie|cookies|brownie|cake|chocolate chip cookie|dessert|cupcake|cookie dough|pie|rice krispie treat|chocolate cake:1",
     "Ice Cream|frozen yogurt|froyo|soft serve|ben and jerrys|milkshake|frappe:2",
-    "Turkey|mashed potatoes|stuffing|gravy|turkey tips|potatoes|roasted potatoes|thanksgiving dinner:3",
+    "Turkey|stuffing|gravy|turkey tips|thanksgiving dinner:3",
     "Salmon|fish|cod|fish and chips|tuna|shrimp|lobster roll|baked haddock:3",
     "Vegetables|broccoli|carrots|green beans|veggies|roasted vegetables|brussels sprouts|corn:2",
     "Mac and Cheese|mac n cheese|mac & cheese:2",
@@ -1907,7 +1922,13 @@
     "Plantains|empanada|rice and beans|jerk chicken:4",
     "Peanut Butter|pb and j|pbj|peanut butter and jelly|jelly|nutella:3",
     "Ranch|ketchup|hot sauce|honey mustard:4",
-    "Regret|food poisoning|mystery meat|disappointment|hair:5"
+    "Regret|food poisoning|mystery meat|disappointment|hair:5",
+    "Chicken and Two Sides|chicken and 2 sides|chicken with two sides|chicken two sides|chicken plus two sides:2",
+    "Bao Buns|bao|bao bun|pork bun|steamed buns:4",
+    "Mac Salad|mac salads|macaroni salad|salad from mac|salad at mac:3",
+    "Rat Salad|rat salads|salad from the rat|salad at the rat|the rat salad:3",
+    "Omelette Station|omelet station|omeleete station|omelete station|omelete|made to order omelette|omelette bar:2",
+    "Potatoes|potatos|potato|mashed potatoes|roasted potatoes|mashed potatos|baked potato:2"
    ]
   },
   {
@@ -2011,10 +2032,24 @@
     "China|shanghai|beijing:4",
     "South Korea|korea|seoul:4",
     "A Suburb|the suburbs|suburbs|suburbia|suburb:2",
-    "Prep School|boarding school|private school|catholic school|delbarton|bc high|xavier|regis:4",
+    "Prep School|boarding school|private school|catholic school:4",
     "Tri-State Area|tri state|tristate|the tristate area|tristate area|the northeast|northeast|new england:2",
     "Nantucket|marthas vineyard:4",
-    "Hawaii|alaska:4"
+    "Hawaii|alaska:4",
+    "DMV|the dmv|dmv area:2",
+    "St. John's Prep|st johns prep|saint johns prep|sjp|danvers:4",
+    "Exeter|phillips exeter|philips exeter|phillip exeter|philisp exeter|exeter academy:3",
+    "Phillips Andover|phillips academy|philips andover:4",
+    "Delbarton:4",
+    "BC High|boston college high school|bchs:4",
+    "Xaverian|catholic memorial|malden catholic:4",
+    "Fairfield Prep:4",
+    "Regis|xavier|fordham prep:4",
+    "Seton Hall Prep|don bosco|bergen catholic:4",
+    "Georgetown Prep|gonzaga:4",
+    "Choate|deerfield|loomis|hotchkiss|taft|kent:4",
+    "Nobles|noble and greenough|milton academy|belmont hill|roxbury latin|thayer|thayer academy:4",
+    "Massachusetts Public School|mass public school|random mass public school|random massachusetts public school|public school|random public school|mass public schools|newton south|newton north|wellesley high|lexington high|hingham high|local public school:3"
    ]
   }
  ]
