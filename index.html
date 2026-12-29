@@ -125,7 +125,7 @@ function feed(){const el=$("feed");if(!el||!FORM.id)return;
   try{await sendNote("idea",v);$("note").value="";save("eagillion-draft","");$("noted").textContent="Sent. Thank you!";track("feedback_submitted",{kind:"suggestion"})}catch{$("noted").textContent="That didn't send. Your note is still here, so try again."}$("send").disabled=false}}
 // Google Analytics. The Measurement ID is public. While it is empty, nothing loads and nothing is sent.
 // Only counts and points go out: never usernames, typed answers or feedback text. Opening the site once with #notrack stops counting that browser.
-const GA="";
+const GA="G-5N7BEJH0R7";
 if(location.hash==="#notrack")save("eagillion-notrack",1);
 const counting=/^G-[A-Z0-9]+$/.test(GA)&&!load("eagillion-notrack");
 if(counting){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date);gtag("config",GA,{allow_google_signals:false,allow_ad_personalization_signals:false});
